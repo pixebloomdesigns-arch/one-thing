@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE THING</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section id="welcome" hidden>
+  <form id="welcomeForm">
+    <p class="mono">one.thing</p>
+    <h1>Too much on your mind?</h1>
+    <p class="sub">Let's pick one thing.</p>
+    <input type="text" id="welcomeInput" maxlength="200" placeholder="e.g. Send the invoice" aria-label="Your one thing">
+    <button class="primary">Let's do this →</button>
+    <p class="hand">no account. no setup. just this.</p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div><span class="logo display">one<i>.</i>thing</span><span class="tag">You don't need to do everything. Just this.</span></div>
+    <nav>
+      <button id="widgetBtn">Float it ↗</button>
+      <button id="settingsBtn" aria-haspopup="dialog">Settings</button>
+    </nav>
+  </header>
+
+  <div class="game">
+    <button id="buddy" type="button" aria-label="Poke the glasses">
+      <svg viewBox="0 0 180 100" width="58" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12"><circle cx="46" cy="50" r="32"/><rect x="104" y="20" width="62" height="60" rx="14"/><path d="M78 44Q91 32 104 44"/></g><circle class="eye" cx="46" cy="52" r="10" fill="currentColor"/><path class="eye" d="M122 56Q135 40 148 56" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
+    </button>
+    <p id="quip" class="hand" role="status">poke me. i dare you.</p>
+    <div class="level">
+      <strong id="rank" class="display"></strong>
+      <div class="xp"><i id="xp"></i></div>
+      <span class="mono" id="nextRank"></span>
+    </div>
+    <div class="streak"><strong class="display" id="streak">0</strong><span class="mono">day streak</span></div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <article class="card one">
+        <p class="mono">What matters right now?</p>
+        <div id="taskView">
+          <h1 id="taskTitle"></h1>
+          <div class="row">
+            <button class="primary" id="doneBtn">✓ Done</button>
+            <button id="editBtn">Edit</button>
+            <button id="replaceBtn">Replace</button>
+          </div>
+        </div>
+        <form id="taskForm" hidden>
+          <input type="text" id="taskInput" maxlength="200" placeholder="Just one. Which is it?" aria-label="Your one thing">
+          <div class="row"><button class="primary">That's the one</button><button type="button" id="cancelBtn">Cancel</button></div>
+        </form>
+      </article>
+      <p class="hand note">the rest can wait ↑</p>
+    </section>
+
+    <section class="card timer" aria-label="Focus timer">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="prog" id="prog"/></svg>
+        <div><div id="clock" class="display">25:00</div><div class="mono" id="timerState">ready</div></div>
+      </div>
+      <div class="controls">
+        <div class="row" id="presets">
+          <button data-min="15">15m</button><button data-min="25">25m</button><button data-min="45">45m</button><button data-min="60">60m</button>
+        </div>
+        <form class="row" id="customForm"><input type="number" id="customMin" min="1" max="600" placeholder="min" aria-label="Custom minutes"><button>Set custom</button></form>
+        <div class="row"><button class="primary" id="startBtn">Start</button><button id="resetBtn">Reset</button></div>
+      </div>
+    </section>
+
+    <section class="card park">
+      <h2>Not right now.</h2>
+      <p class="hand">park it. it'll be here.</p>
+      <form class="row" id="parkForm"><input type="text" id="parkInput" maxlength="200" placeholder="Something that popped up…" aria-label="Park a task"><button>Park</button></form>
+      <ul id="parkList"></ul>
+    </section>
+
+    <section class="card remind">
+      <h2>Gentle reminders</h2>
+      <form class="row" id="remindForm"><input type="time" id="remindTime" required aria-label="Reminder time"><button>Add time</button></form>
+      <div class="row chips" id="remindList"></div>
+      <label class="row">Nudge me
+        <select id="every"><option value="0">never</option><option value="15">every 15 min</option><option value="30">every 30 min</option><option value="60">every hour</option><option value="120">every 2 hours</option></select>
+      </label>
+    </section>
+
+    <section class="card history">
+      <h2>Things done</h2>
+      <ul id="historyList"></ul>
+    </section>
+  </main>
+  <footer class="mono">Ctrl/⌘ + E edit · P timer · Enter done · K park &nbsp;|&nbsp; anywhere: add Alt (E, P, D, K)</footer>
+</div>
+
+<dialog id="settings">
+  <h2>Make it yours</h2>
+  <p class="mono">Colour theme</p>
+  <div class="row" id="themes"></div>
+  <label class="opt"><input type="checkbox" data-mode> Dark mode</label>
+  <p class="mono">Widget</p>
+  <label class="opt">Size <select id="size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label>
+  <label class="opt"><input type="checkbox" data-key="widgetVisible"> Show widget</label>
+  <label class="opt"><input type="checkbox" data-key="widgetOnTop"> Keep widget on top</label>
+  <p class="mono">Notifications</p>
+  <label class="opt"><input type="checkbox" data-key="notifications"> Allow notifications</label>
+  <label class="opt"><input type="checkbox" data-key="sound"> Play a sound</label>
+  <div class="row"><button id="testBtn">Send a test</button><button id="clearBtn">Clear history</button><button class="primary" id="closeBtn">Close</button></div>
+</dialog>
+
+<div id="party" role="dialog" aria-modal="true" aria-labelledby="partyTitle" hidden>
+  <div id="confetti" aria-hidden="true"></div>
+  <div class="card pop">
+    <svg viewBox="0 0 80 80" width="84" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="var(--soft)"/><path class="tick" d="M22 42l12 12 24-26" fill="none" stroke="#102B30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="partyTitle">Look at you. One thing done.</h2>
+    <p id="partyTask"></p>
+    <p id="partyReward" class="hand"></p>
+    <button class="primary" id="nextBtn">Choose the next one →</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

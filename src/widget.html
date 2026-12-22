@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>ONE THING widget</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body{height:100vh;display:flex;flex-direction:column;padding:12px 14px;gap:6px;overflow:hidden;-webkit-app-region:drag;user-select:none;border-top:6px solid var(--accent)}
+button,h1{-webkit-app-region:no-drag}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top button{border:0;background:none;padding:0 6px;font-size:16px}
+h1{flex:1;min-height:0;overflow:auto;font-size:clamp(18px,8vmin + 4px,40px);line-height:1.08;overflow-wrap:anywhere;cursor:text}
+.bottom{display:flex;gap:6px;align-items:center}
+.bottom button{padding:5px 12px;font-size:13px}
+#clock{margin-left:auto;font-family:var(--mono);font-size:18px;font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:4px}.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="top"><span class="mono" id="label">just this</span><span><button id="open" aria-label="Open main window">↗</button><button id="hide" aria-label="Hide widget">✕</button></span></div>
+<h1 id="title" title="Click to edit"></h1>
+<div class="bar"><i id="bar"></i></div>
+<div class="bottom"><button class="primary" id="done">✓ Done</button><button id="toggle">Start</button><span id="clock">25:00</span></div>
+<script src="widget.js"></script>
+</body>
+</html>

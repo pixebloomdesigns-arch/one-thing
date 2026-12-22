@@ -1,0 +1,34 @@
+@font-face{font-family:Bricolage;src:url(../assets/fonts/BricolageGrotesque-Bold.ttf);font-weight:700}
+@font-face{font-family:Bricolage;src:url(../assets/fonts/BricolageGrotesque-Regular.ttf);font-weight:400}
+@font-face{font-family:Instrument;src:url(../assets/fonts/InstrumentSans-Regular.ttf);font-weight:400}
+@font-face{font-family:Instrument;src:url(../assets/fonts/InstrumentSans-Bold.ttf);font-weight:700}
+@font-face{font-family:MonoLocal;src:url(../assets/fonts/DMMono-Regular.ttf)}
+@font-face{font-family:Hand;src:url(../assets/fonts/NothingYouCouldDo-Regular.ttf)}
+:root{--ivory:#F3EBDD;--ink:#102B30;--tomato:#FF704F;--mint:#B7E4D2;--lilac:#D7C5F2;
+  --bg:var(--ivory);--fg:var(--ink);--card:#FFFAF0;--line:rgba(16,43,48,.16);--accent:var(--tomato);--soft:var(--mint);
+  --mono:'Space Mono',MonoLocal,monospace}
+/* five themes */
+[data-theme=teal]{--accent:#2F8F87;--soft:var(--mint)}
+[data-theme=tomato]{--bg:#FFD9CC;--accent:var(--tomato);--soft:var(--ivory)}
+[data-theme=mint]{--bg:var(--mint);--accent:var(--tomato);--soft:var(--lilac)}
+[data-theme=lilac]{--bg:var(--lilac);--accent:var(--tomato);--soft:var(--mint)}
+[data-mode=dark]{--bg:var(--ink);--fg:var(--ivory);--card:#193A40;--line:rgba(243,235,221,.18)}
+[data-theme=tomato][data-mode=dark]{--bg:#3A1C17}
+[data-theme=mint][data-mode=dark]{--bg:#0F2E27}
+[data-theme=lilac][data-mode=dark]{--bg:#241E36}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Instrument,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.12)}
+button:active{transform:translateY(1px);box-shadow:none}
+button.primary{background:var(--accent);border-color:var(--accent);color:#102B30;font-weight:700}
+button:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=number],input[type=time]{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;min-width:0}
+[data-mode=dark]{color-scheme:dark}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.hand{font-family:Hand,cursive;font-size:19px}
+h1,h2,.display{font-family:Bricolage,sans-serif;font-weight:700;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
